@@ -1,16 +1,29 @@
-const RELEASE_DATE = new Date(2026, 9, 16);
-const isReleased = new Date() >= RELEASE_DATE;
+const releases = [
+    {
+        key: "",
+        date: new Date(2026, 9, 16),
+        note: "Available now on iPhone and iPad"
+    },
+    {
+        key: "reach",
+        date: new Date(2026, 9, 23),
+        note: "Available now on the App Store"
+    }
+];
+const now = new Date();
 
-if (isReleased) {
-    document.querySelectorAll("[data-release-status]").forEach((element) => {
+releases.forEach((release) => {
+    if (now < release.date) return;
+
+    document.querySelectorAll(`[data-release-status="${release.key}"]`).forEach((element) => {
         element.textContent = "Available now";
     });
 
-    document.querySelectorAll("[data-release-note]").forEach((element) => {
-        element.textContent = "Available now on iPhone and iPad";
+    document.querySelectorAll(`[data-release-note="${release.key}"]`).forEach((element) => {
+        element.textContent = release.note;
     });
 
-    document.querySelectorAll("[data-release-button]").forEach((element) => {
+    document.querySelectorAll(`[data-release-button="${release.key}"]`).forEach((element) => {
         const prefix = element.querySelector("[data-release-button-prefix]");
         if (prefix) {
             prefix.textContent = "Download on the";
@@ -18,7 +31,7 @@ if (isReleased) {
             element.textContent = "Download on the App Store";
         }
     });
-}
+});
 
 document.querySelectorAll("[data-current-year]").forEach((element) => {
     element.textContent = String(new Date().getFullYear());
